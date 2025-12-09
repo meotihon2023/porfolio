@@ -24,6 +24,18 @@ I work comfortably across multiple layers of software engineering. My current st
         "Strong problem-solving skills: able to analyze issues from multiple angles, break down complex tasks, identify root causes, and propose scalable, maintainable solutions.",
         "Mock API with Mock service worker base on responses Ruby API."
       ]
+    },
+    {
+      company: "FREELANCE",
+      period: "02/2021 - 02/2022",
+      position: "FRONTEND DEVELOPER",
+      description: [
+        "Designed and built Laravel-first landing pages, e-commerce flows, and admin portals for Korean and Vietnamese clients.",
+        "Collaborated directly with clients to gather requirements, propose UI/UX solutions, and plan delivery milestones.",
+        "Delivered front-end with React/Next, Redux Toolkit, SCSS/Bootstrap; integrated Laravel REST APIs/Strapi backends and optimized page performance.",
+        "Set up Dockerized environments, configured basic CI/CD, and handled deployments to staging/production.",
+        "Produced handover documentation, operating guides, and provided post-launch support."
+      ]
     }
   ],
 

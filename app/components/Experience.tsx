@@ -35,7 +35,7 @@ export default function Experience() {
               <ul className="space-y-3">
                 {exp.description.map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
-                    <span className="text-blue-600 dark:text-blue-400 mt-1">▹</span>
+                    <span className="text-blue-600 dark:text-blue-400">▹</span>
                     <span className="flex-1">{item}</span>
                   </li>
                 ))}
