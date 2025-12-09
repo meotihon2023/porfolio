@@ -1,0 +1,38 @@
+# Development Docker Compose
+services:
+  portfolio-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: base
+    container_name: portfolio-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=development
+    command: sh -c "npm install && npm run dev"
+    stdin_open: true
+    tty: true
+
+  # Production service
+  portfolio-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    container_name: portfolio-prod
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    profiles:
+      - production
