@@ -1,5 +1,6 @@
 import Header from "./components/Header";
 import { AiWorkflow, Contact, Experience, Skills } from "./components/Sections";
+import ProjectSheets from "./components/project/ProjectSheets";
 import Stage from "./components/stage/Stage";
 import { person, site } from "./data/portfolio";
 
@@ -29,6 +30,7 @@ export default function Home() {
         <Skills />
       </main>
       <Contact />
+      <ProjectSheets />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

@@ -62,8 +62,8 @@ export default function ClosingRibbon() {
       }
     };
 
-    const seen = new IntersectionObserver(([e]) => {
-      near = e.isIntersecting;
+    const seen = new IntersectionObserver((entries) => {
+      near = entries[entries.length - 1].isIntersecting;
       if (near) {
         build();
         kick();

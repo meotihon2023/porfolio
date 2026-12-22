@@ -32,7 +32,7 @@ export default function Gate() {
 
   return (
     <div>
-      <div className={s.lane} data-open={moving || done || undefined}>
+      <div className={s.lane} data-open={moving || done || undefined} data-done={done || undefined}>
         {!done && (
           <div key={step} className={s.draft} data-moving={moving || undefined}>
             <span className={s.draftLabel}>Draft by Claude</span>
@@ -40,7 +40,10 @@ export default function Gate() {
             <i /><i />
           </div>
         )}
-        <div className={s.post} aria-hidden="true"><div className={s.arm} /></div>
+        <div className={s.post} aria-hidden="true">
+          <div className={s.arm} />
+          <div className={s.base}><i className={s.lamp} /></div>
+        </div>
         {done && <p className={s.clear}>All eight steps reviewed by a person.</p>}
       </div>
 

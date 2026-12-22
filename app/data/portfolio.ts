@@ -20,6 +20,8 @@ export type Job = {
   role: string;
   about?: string;
   points: string[];
+  /** Shown as chips that open the project sheet. */
+  projects?: ArtId[];
 };
 
 export const site = {
@@ -174,6 +176,7 @@ export const jobs: Job[] = [
       "Built 10+ Claude Code skills and the figma-spec plugin, now used by our Bridge SE.",
       "Ran an internal seminar on building specs from Figma with the Figma API and MCP.",
     ],
+    projects: ["parking", "skills"],
   },
   {
     company: "Freelance",
@@ -194,6 +197,7 @@ export const jobs: Job[] = [
       "Turned designs into responsive, interactive interfaces consistent with design standards.",
       "Handled critical production issues and performance bottlenecks with back-end, QA and client teams.",
     ],
+    projects: ["chat", "sheet", "travel"],
   },
   {
     company: "Freelance",
@@ -203,6 +207,7 @@ export const jobs: Job[] = [
       "Built e-commerce features for 45CM, a Korean client: product listing, shopping cart logic and Strapi CMS integration.",
       "Handled deployments to development and staging, reviewed code and supported the back-end team on API integration.",
     ],
+    projects: ["shop"],
   },
 ];
 

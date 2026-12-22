@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { person, projects } from "../../data/portfolio";
 import { drawArt, signFont } from "../../lib/art";
+import { openProject } from "../../lib/open-project";
 import type { Ribbon } from "../../lib/ribbon";
-import ProjectDialog from "./ProjectDialog";
 import s from "./stage.module.css";
 
 // Must match the media query in stage.module.css.
@@ -20,11 +20,11 @@ export default function Stage() {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const anchor = useRef<HTMLDivElement>(null);
+  const name = useRef<HTMLHeadingElement>(null);
   const plates = useRef<(HTMLCanvasElement | null)[]>([]);
   const ribbon = useRef<Ribbon | null>(null);
   const wake = useRef<() => void>(() => {});
   const [still, setStill] = useState(false);
-  const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
     const trackEl = track.current!;
@@ -72,7 +72,10 @@ export default function Stage() {
         const b = el!.getBoundingClientRect();
         return { x: b.left - o.left, y: b.top - o.top, w: b.width, h: b.height };
       });
-      r.resize(o.width, o.height, dpr, slots);
+      // From under the header to a little way into the capitals of the name.
+      const top = name.current!.getBoundingClientRect().top - o.top;
+      const size = parseFloat(getComputedStyle(name.current!).fontSize);
+      r.resize(o.width, o.height, dpr, slots, [72, top + size * 0.2]);
       kick();
     };
 
@@ -131,8 +134,9 @@ export default function Stage() {
       fail();
     };
 
-    const seen = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    // Entries can arrive in batches; only the latest one is current.
+    const seen = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible) kick();
     });
     seen.observe(stageEl);
@@ -182,7 +186,7 @@ export default function Stage() {
   return (
     <section ref={track} id="top" data-tone="stage" className={`${s.track} ${still ? s.still : ""}`} aria-label="Introduction and projects">
       <div ref={stage} className={`${s.stage} lit`}>
-        <h1 className={s.name}>
+        <h1 ref={name} className={s.name}>
           <span className={s.line1}>Phan Công</span> <span className={s.line2}>Minh</span>
         </h1>
 
@@ -208,7 +212,7 @@ export default function Stage() {
                   type="button"
                   className={s.card}
                   aria-haspopup="dialog"
-                  onClick={() => setOpen(i)}
+                  onClick={() => openProject(p.id)}
                   onFocus={() => reveal("grid")}
                   onPointerMove={(e) => hover(i, e)}
                   onPointerLeave={() => hover(-1)}
@@ -233,10 +237,7 @@ export default function Stage() {
         </div>
       </div>
       <div ref={anchor} id="work" className={s.anchor} />
-
-      {projects.map((p, i) => (
-        <ProjectDialog key={p.id} project={p} open={open === i} onClose={() => setOpen(null)} />
-      ))}
+      <div className={s.leaving} data-tone="leaving" data-section="#work" aria-hidden="true" />
     </section>
   );
 }

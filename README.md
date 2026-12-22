@@ -7,7 +7,7 @@ Portfolio built with Next.js 16, three.js, TypeScript and TailwindCSS 4. Live at
 - **Opening stage** (`app/components/stage`, `app/lib/ribbon.ts`): a three.js ribbon of project plates driven by scroll. The plates peel off and land on a real DOM grid, so the projects stay clickable, focusable and readable by search engines.
 - **Plates** (`app/lib/art.ts`): drawn in code on 2D canvases. There are no image files to manage.
 - **Approval gate** (`app/components/Gate.tsx`): the visitor approves each AI draft before it moves on.
-- **Colour** (`app/globals.css`): an OKLCH palette around one blue, with the reasoning noted beside the tokens. `app/lib/art.ts` mirrors it.
+- **Colour** (`app/globals.css`): an OKLCH palette around one blue, with the reasoning noted beside the tokens. `app/lib/plates.ts` gives each project one colour, used by the 3D plates, the chips, the sheets and the social image.
 - **Fallback**: with reduced motion, a short screen, no WebGL or no JavaScript, the page becomes a normal static layout.
 
 three.js loads after the text has painted, and rendering stops whenever nothing is moving.
@@ -68,12 +68,13 @@ npm start
 ```
 app/
 ├── components/
-│   ├── stage/          # Scroll stage, project dialogs
+│   ├── stage/          # Scroll stage
+│   ├── project/        # Project sheets, opened from anywhere
 │   ├── Gate.tsx        # Approval gate
 │   ├── Header.tsx
 │   └── Sections.tsx    # AI workflow, Experience, Skills, Contact
 ├── data/portfolio.ts   # All content
-├── lib/                # three.js ribbon, plate artwork
+├── lib/                # three.js ribbon, plate artwork, project colours
 ├── icon.svg
 └── opengraph-image.tsx # Social share image
 public/                 # CV (PDF)
@@ -81,7 +82,7 @@ public/                 # CV (PDF)
 
 ## 🎨 Customization
 
-Edit `app/data/portfolio.ts` to change any text. The grid is designed for six projects; a new project also needs a drawing in `app/lib/art.ts`. To replace the CV, put the PDF in `public/` and update `person.cv`.
+Edit `app/data/portfolio.ts` to change any text. The grid is designed for six projects; a new project also needs a colour in `app/lib/plates.ts` and a drawing in `app/lib/art.ts`. To replace the CV, put the PDF in `public/` and update `person.cv`.
 
 The ribbon idea was informed by the free "Vante" design on [MotionSites](https://motionsites.ai); the shader, artwork and layout here are original.
 

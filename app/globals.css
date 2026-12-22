@@ -6,7 +6,9 @@
  * - Plate colours (coral, jade, marigold, sky) sit in one light band, L 0.74
  *   to 0.85, and take ink lettering. Each clears 3:1 against the blue; a
  *   mid-tone red or green would match its luminance and appear to vibrate.
- * - Marigold is the only accent used in the interface itself.
+ * - In the interface, marigold means "waiting" and jade means "go".
+ * - The page runs like a day on the road: lit blue, night, morning ice,
+ *   paper, and back to blue.
  */
 @theme static {
   --color-sign: #0044c9;
@@ -22,10 +24,16 @@
   --color-marigold: #fec13e;
   --color-sky: #9dbefa;
   --color-pine: #006548;
+  /* Night surfaces, darkest to lightest */
+  --color-night: #13234d;
+  --color-rail: #294072;
+  --color-haze: #aebedc;
   --font-sans: var(--font-overpass), system-ui, sans-serif;
 }
 
 html {
+  /* Both ends of the page are blue, so overscroll shows blue too. */
+  background: #0044c9;
   scroll-behavior: smooth;
   /* One gutter for the header, the stage and every section. */
   --gutter: max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 96rem) / 2));
@@ -63,12 +71,42 @@ body {
   );
 }
 
-/* Blue areas are lit from one side, like a sign under a lamp. */
+/*
+ * Blue areas are lit from one side, like a sign under a lamp. A trace of grain
+ * dithers the gradients, so they do not band on 8-bit screens.
+ */
+.lit,
+.night,
+.bar-sign,
+.bar-night {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  background-blend-mode: soft-light, normal, normal;
+}
 .lit {
   background-color: var(--color-sign);
   background-image:
+    var(--grain),
     radial-gradient(60% 70% at 72% 30% in oklch, var(--color-lit), transparent),
     radial-gradient(90% 80% at 0% 110% in oklch, var(--color-deep), transparent);
+}
+.night {
+  background-color: var(--color-ink);
+  background-image:
+    var(--grain),
+    radial-gradient(55% 42% at 62% 44% in oklch, #0c2f86, transparent),
+    linear-gradient(transparent, transparent);
+}
+
+/* Header strips: the same ground as the section, grain included. */
+.bar-sign,
+.bar-night {
+  background-image: var(--grain);
+}
+.bar-sign {
+  background-color: var(--color-sign);
+}
+.bar-night {
+  background-color: var(--color-ink);
 }
 
 .h2 {
@@ -91,6 +129,73 @@ body {
 
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding: 0.2rem 1rem 0;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.chip:hover {
+  box-shadow: 0 0 0 2px var(--color-ice), 0 0 0 5px var(--color-ink);
+}
+
+/* Experience is joined by a road line that fills as the reader moves along. */
+.road {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .jobs {
+    --rail-x: calc((100% - 5rem) * 5 / 12 + 2.5rem);
+  }
+  .road {
+    display: block;
+    position: absolute;
+    left: calc(var(--rail-x) - 2px);
+    top: 1.4rem;
+    bottom: 0;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--color-line);
+    view-timeline: --road;
+  }
+  .road::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background: var(--color-sign);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .stop {
+    position: absolute;
+    left: calc(var(--rail-x) - 11px);
+    top: 0.65rem;
+    width: 22px;
+    height: 22px;
+    border: 5px solid var(--color-sign);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 6px var(--color-ice);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .road::after {
+        animation: fill linear both;
+        animation-timeline: --road;
+        animation-range: cover calc(0% + 55vh) cover calc(100% - 45vh);
+      }
+    }
+  }
+}
+@keyframes fill {
+  to {
+    transform: scaleY(1);
+  }
 }
 
 .btn-line {

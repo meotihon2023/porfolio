@@ -111,6 +111,7 @@
   border-radius: 4.5% / 7.2%;
 }
 .caption {
+  position: relative;
   display: block;
   padding-top: 0.6rem;
   font-size: clamp(0.875rem, 1.15vw, 1.0625rem);
@@ -124,6 +125,12 @@
 .anchor {
   position: absolute;
   top: auto;
+}
+/* Tells the header that content is now passing beneath it. */
+.leaving {
+  position: absolute;
+  inset: 5rem 0 0;
+  pointer-events: none;
 }
 
 @media (max-width: 760px) {
@@ -164,7 +171,13 @@
     position: absolute;
     left: 0;
     bottom: calc(3.25rem - 0.06em);
+    /* Leaves the upper part of a short screen to the ribbon. */
+    font-size: clamp(4rem, min(14.2vw, 22.7svh), 15rem);
     padding-top: 0;
+  }
+  .track:not(.still) .line1,
+  .track:not(.still) .line2 {
+    will-change: transform;
   }
   .track:not(.still) .line1 {
     transform: translateX(calc(var(--name) * -110vw));
@@ -216,11 +229,50 @@
   .stage:not([data-phase]) .intro {
     pointer-events: auto;
   }
+  .track:not(.still) .leaving {
+    top: auto;
+    height: calc(100svh - 3rem);
+  }
   .track:not(.still) .anchor {
     top: calc((520vh - 100vh) * 0.97);
     scroll-margin-top: 0;
   }
 
+  /* Below this the name and the introduction no longer fit side by side. */
+  @media (max-width: 1400px) {
+    .track:not(.still) .name {
+      bottom: 4.25rem;
+    }
+    .track:not(.still) .intro {
+      bottom: 3rem;
+    }
+  }
+  @media (max-width: 1240px) {
+    .track:not(.still) .name {
+      bottom: 13.25rem;
+    }
+    .track:not(.still) .intro {
+      left: var(--pad);
+      right: auto;
+      bottom: 2.5rem;
+      width: min(38rem, 100vw - 2 * var(--pad));
+    }
+  }
+  /* Upright tablets: two columns fill the screen better than three. */
+  @media (max-width: 1000px) and (orientation: portrait) {
+    .track:not(.still) .stage {
+      --cw: min(
+        calc((100vw - 2 * var(--pad) - var(--gap)) / 2),
+        calc((100svh - 22rem) / 3 * 1.6)
+      );
+    }
+    .track:not(.still) .grid {
+      grid-template-columns: repeat(2, var(--cw));
+    }
+    .track:not(.still) .workHead {
+      width: calc(2 * var(--cw) + var(--gap));
+    }
+  }
   @media (max-width: 760px) {
     .track:not(.still) .stage {
       --cw: min(
@@ -234,6 +286,7 @@
     }
     .track:not(.still) .intro {
       left: var(--pad);
+      right: var(--pad);
       width: auto;
       bottom: 1.75rem;
     }
@@ -244,123 +297,12 @@
       width: calc(2 * var(--cw) + var(--gap));
     }
   }
-}
-
-/* ---------- Project sheet ---------- */
-.dialog {
-  width: min(68rem, calc(100vw - 2rem));
-  max-width: none;
-  max-height: calc(100dvh - 2rem);
-  margin: auto;
-  overflow: auto;
-  overscroll-behavior: contain;
-  border-radius: 1.25rem;
-  background: #fff;
-  color: var(--color-ink);
-}
-.dialog::backdrop {
-  background: rgb(4 20 84 / 0.78);
-}
-.dialog[open] {
-  animation: raise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes raise {
-  from {
-    transform: perspective(1200px) rotateX(-14deg) translateY(2rem);
-    opacity: 0;
-  }
-}
-.sheet {
-  position: relative;
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-}
-.sheetPlate {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.6;
-  border-radius: 4.5% / 7.2%;
-  box-shadow: 0 0 0 1px var(--color-ice);
-}
-.sheetBody h3 {
-  padding-right: 3rem;
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-}
-.sheetLine {
-  margin-top: 0.4rem;
-  font-size: 1.125rem;
-  color: var(--color-mute);
-}
-.side .facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem 1.5rem;
-  margin-top: 1.75rem;
-}
-.facts dt {
-  font-size: 0.875rem;
-  color: var(--color-mute);
-}
-.facts dd {
-  font-weight: 700;
-  line-height: 1.35;
-}
-.points {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  padding-left: 1.1rem;
-  list-style: disc;
-  text-wrap: pretty;
-}
-.points li::marker {
-  color: var(--color-sign);
-}
-.tech {
-  margin-top: 1.5rem;
-}
-.close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.6rem;
-  background: var(--color-ice);
-  cursor: pointer;
-}
-.close:hover {
-  background: var(--color-ink);
-  color: #fff;
-}
-.close svg {
-  width: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-@media (max-width: 760px) {
-  .sheet {
-    grid-template-columns: 1fr;
-  }
-  .sheetBody h3 {
-    padding-right: 0;
-  }
-  .close {
-    top: 1.75rem;
-    right: 1.75rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dialog[open] {
-    animation: none;
+  @media (max-width: 359px) {
+    .track:not(.still) .name {
+      bottom: 16.75rem;
+    }
+    .track:not(.still) .intro {
+      font-size: 1rem;
+    }
   }
 }

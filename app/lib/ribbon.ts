@@ -139,7 +139,11 @@ const shadowVertex = /* glsl */ `
 `;
 
 export type Ribbon = {
-  resize(w: number, h: number, dpr: number, slots: Rect[]): void;
+  /**
+   * `room` is the free band, in pixels from the top, that the resting ribbon
+   * has to itself. It keeps the ribbon off the headline on short screens.
+   */
+  resize(w: number, h: number, dpr: number, slots: Rect[], room?: [number, number]): void;
   /** Returns true while something is still moving. */
   frame(now: number, target: number, pointer: { x: number; y: number }): boolean;
   progress(): number;
@@ -235,6 +239,7 @@ export function createRibbon(
 
   let W = 1;
   let H = 1;
+  let rest: [number, number] = [0, 1];
   let camZ = 1;
   let p = -1;
   let start = 0;
@@ -254,9 +259,10 @@ export function createRibbon(
       if (index >= 0) cards[index].u.uTilt.value.set(x, y);
     },
 
-    resize(w, h, dpr, slots) {
+    resize(w, h, dpr, slots, room = [0, h]) {
       W = w;
       H = h;
+      rest = room;
       dprU.value = dpr;
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
@@ -301,14 +307,15 @@ export function createRibbon(
       const near = loop ? 0 : ease(span(p, 0.02, 0.4));
       const away = loop ? 0 : ease(span(p, BEAT.land, 0.8));
 
-      const radius = (tall ? W * 0.46 : loop ? Math.min(W * 0.36, H * 0.6) : Math.min(W * 0.27, H * 0.5)) * mix(0.8, 1, settle);
-      const grow = mix(1, tall ? 1.6 : 1.5, near);
-      const R = radius * grow;
+      // At rest the ribbon stands about as tall as its radius.
+      const full = tall ? W * 0.46 : loop ? Math.min(W * 0.36, H * 0.6) : Math.min(W * 0.27, H * 0.5);
+      const resting = loop ? full : Math.min(full, (rest[1] - rest[0]) * 1.04);
+      const R = mix(resting, full * (tall ? 1.6 : 1.5), near) * mix(0.8, 1, settle);
       const height = (R * step * 0.965) / 1.6;
 
       pos.set(
         loop ? 0 : mix(tall ? W * 0.06 : W * 0.2, 0, near),
-        loop ? 0 : mix(tall ? H * 0.2 : H * 0.13, 0, near),
+        loop ? 0 : mix(H / 2 - (rest[0] + rest[1]) / 2, 0, near),
         mix(-R * 0.5, tall ? -R * 0.2 : -R * 0.05, near),
       );
       euler.set(

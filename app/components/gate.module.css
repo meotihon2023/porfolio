@@ -5,7 +5,8 @@
   height: clamp(13rem, 24vw, 18rem);
   overflow: hidden;
   border-radius: 1rem;
-  background: var(--color-ink);
+  /* The lamp stands over the barrier; the far ends stay dark. */
+  background: radial-gradient(48% 120% at 62% 50% in oklch, #27479c, var(--color-night));
   color: #fff;
 }
 /* Dashed centre line */
@@ -15,7 +16,10 @@
   inset: calc(50% - 3px) 0 auto;
   height: 6px;
   background: repeating-linear-gradient(90deg, #fff 0 44px, transparent 44px 84px);
-  opacity: 0.28;
+  opacity: 0.4;
+}
+.lane[data-done]::before {
+  clip-path: inset(0 0 0 62%);
 }
 .draft {
   position: relative;
@@ -26,6 +30,7 @@
   border-radius: 0.6rem;
   background: #fff;
   color: var(--color-ink);
+  box-shadow: 0 1.2rem 2.4rem -0.4rem rgb(5 12 40 / 0.65);
   animation: arrive 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .draftLabel {
@@ -65,14 +70,33 @@
   z-index: 2;
   left: clamp(12rem, 58vw, 62%);
   bottom: 0;
-  width: 2.5rem;
-  height: 1.75rem;
-  border-radius: 0.4rem 0.4rem 0 0;
+  width: 4rem;
+  height: 2.1rem;
+}
+.base {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
   background: var(--color-marigold);
+}
+.lamp {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.65rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--color-coral);
+  box-shadow: 0 0 0 3px var(--color-ink), 0 0 1.4rem 0.4rem rgb(255 128 102 / 0.55);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.lane[data-open] .lamp {
+  background: var(--color-jade);
+  box-shadow: 0 0 0 3px var(--color-ink), 0 0 1.4rem 0.4rem rgb(116 223 185 / 0.55);
 }
 .arm {
   position: absolute;
-  left: 50%;
+  left: 1.25rem;
   bottom: 0.9rem;
   width: 0.9rem;
   height: clamp(10.8rem, 21.5vw, 15.8rem);
@@ -95,7 +119,6 @@
   width: fit-content;
   padding: 0.25rem 1rem 0.25rem 0;
   transform: translateY(-50%);
-  background: var(--color-ink);
   font-size: clamp(1.25rem, 2.6vw, 2.25rem);
   font-weight: 800;
   line-height: 1.1;
@@ -113,15 +136,15 @@
   min-height: 3rem;
   padding: 0.2rem 1.4rem 0;
   border-radius: 0.6rem;
-  background: var(--color-pine);
-  color: #fff;
+  background: var(--color-jade);
+  color: var(--color-ink);
   font-size: 1.0625rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 .approve:hover {
-  background: var(--color-ink);
+  background: #fff;
 }
 .steps {
   display: grid;
@@ -131,8 +154,8 @@
 }
 .steps li {
   padding-top: 0.7rem;
-  border-top: 6px solid var(--color-ice);
-  color: var(--color-mute);
+  border-top: 6px solid var(--color-rail);
+  color: var(--color-haze);
   font-weight: 600;
   line-height: 1.25;
   transition: border-color 0.25s, color 0.25s;
@@ -141,12 +164,12 @@
   display: block;
 }
 .steps li[data-state="done"] {
-  border-color: var(--color-pine);
-  color: var(--color-ink);
+  border-color: var(--color-jade);
+  color: #fff;
 }
 .steps li[data-state="now"] {
   border-color: var(--color-marigold);
-  color: var(--color-ink);
+  color: #fff;
 }
 @media (max-width: 900px) {
   .steps {

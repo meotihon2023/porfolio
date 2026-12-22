@@ -1,4 +1,5 @@
 import type { ArtId } from "../data/portfolio";
+import { plates } from "./plates";
 
 /**
  * Project plates, drawn like road signs on a 1024 x 640 canvas.
@@ -15,9 +16,7 @@ const C = {
   ice: "#ebf0f9",
   line: "#c6d2e5",
   coral: "#ff8066",
-  jade: "#74dfb9",
   marigold: "#fec13e",
-  sky: "#9dbefa",
   pine: "#006548",
 };
 
@@ -47,11 +46,9 @@ function dot(c: Ctx, x: number, y: number, r: number, fill: string) {
   c.fill();
 }
 
-const paint: Record<ArtId, { bg: string; fg: string; draw: (c: Ctx, font: string) => void }> = {
+const paint: Record<ArtId, { draw: (c: Ctx, font: string) => void }> = {
   // A street map with parking signs.
   parking: {
-    bg: C.ice,
-    fg: C.ink,
     draw(c, font) {
       c.save();
       c.translate(0, 44);
@@ -97,8 +94,6 @@ const paint: Record<ArtId, { bg: string; fg: string; draw: (c: Ctx, font: string
 
   // A frame being turned into a written spec.
   skills: {
-    bg: C.ink,
-    fg: C.paper,
     draw(c) {
       stroke(c, C.marigold, 7, () => c.rect(76, 270, 330, 270));
       for (const [x, y] of [[76, 270], [406, 270], [76, 540], [406, 540]])
@@ -129,8 +124,6 @@ const paint: Record<ArtId, { bg: string; fg: string; draw: (c: Ctx, font: string
 
   // A conversation.
   chat: {
-    bg: C.coral,
-    fg: C.ink,
     draw(c) {
       const bubble = (x: number, y: number, w: number, h: number, fill: string, right: boolean) => {
         box(c, x, y, w, h, 34, fill);
@@ -155,8 +148,6 @@ const paint: Record<ArtId, { bg: string; fg: string; draw: (c: Ctx, font: string
 
   // A spreadsheet with ranges filled in.
   sheet: {
-    bg: C.jade,
-    fg: C.ink,
     draw(c) {
       box(c, 76, 232, 872, 460, 14, C.paper);
       box(c, 76, 232, 872, 54, 14, C.ice);
@@ -190,8 +181,6 @@ const paint: Record<ArtId, { bg: string; fg: string; draw: (c: Ctx, font: string
 
   // A route between two stops, with a date range picked.
   travel: {
-    bg: C.marigold,
-    fg: C.ink,
     draw(c) {
       stroke(c, C.ink, 9, () => {
         c.moveTo(110, 520);
@@ -222,8 +211,6 @@ const paint: Record<ArtId, { bg: string; fg: string; draw: (c: Ctx, font: string
 
   // A product shelf and a cart.
   shop: {
-    bg: C.sky,
-    fg: C.ink,
     draw(c) {
       const tile = (x: number, fill: string) => box(c, x, 226, 272, 360, 16, fill);
       tile(76, C.paper);
@@ -265,10 +252,10 @@ export function drawArt(canvas: HTMLCanvasElement, id: ArtId, title: string, fon
   canvas.height = ART_H;
   const c = canvas.getContext("2d");
   if (!c) return;
-  const { bg, fg, draw } = paint[id];
+  const { bg, fg } = plates[id];
   c.fillStyle = bg;
   c.fillRect(0, 0, ART_W, ART_H);
-  draw(c, font);
+  paint[id].draw(c, font);
 
   let size = 116;
   c.textAlign = "left";
