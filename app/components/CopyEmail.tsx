@@ -1,0 +1,26 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+export default function CopyEmail({ email }: { email: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setState("copied");
+    } catch {
+      setState("failed");
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setState("idle"), 2500);
+  };
+
+  return (
+    <button type="button" onClick={copy} className="btn-line cursor-pointer" aria-live="polite">
+      {state === "copied" ? "Email copied" : state === "failed" ? "Select the address above to copy" : "Copy email"}
+    </button>
+  );
+}

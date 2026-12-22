@@ -1,0 +1,366 @@
+/* ---------- Base: a plain, still page (reduced motion, short screens, no WebGL) ---------- */
+.track {
+  position: relative;
+  background: var(--color-sign);
+  color: #fff;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  --pad: var(--gutter);
+  --gap: clamp(0.75rem, 2vw, 1.75rem);
+  --cw: calc((100vw - 2 * var(--pad) - 2 * var(--gap)) / 3);
+}
+.name {
+  padding: 7rem var(--pad) 0;
+  font-weight: 800;
+  font-size: clamp(4rem, 14.2vw, 15rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.line1,
+.line2 {
+  display: block;
+  width: max-content;
+}
+.gl {
+  display: none;
+}
+.intro {
+  max-width: 34rem;
+  padding: 2rem var(--pad) 0;
+  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.2rem 1.4rem 0;
+  border-radius: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+.primary {
+  background: #fff;
+  color: var(--color-sign);
+}
+.primary:hover {
+  background: var(--color-marigold);
+  color: var(--color-ink);
+}
+.secondary {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.secondary:hover {
+  background: #fff;
+  color: var(--color-sign);
+}
+
+.work {
+  padding: 5rem var(--pad) 4rem;
+}
+.workHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  width: calc(3 * var(--cw) + 2 * var(--gap));
+  max-width: 100%;
+  margin: 0 auto 1.25rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cw));
+  justify-content: center;
+  gap: 1rem var(--gap);
+}
+.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.slot {
+  position: relative;
+  display: block;
+}
+/* Tinted, not black: a shadow on blue is a deeper blue. */
+.slot::before {
+  content: "";
+  position: absolute;
+  inset: 12% 4% 0;
+  border-radius: 8%;
+  box-shadow: 0 1.1rem 2.4rem rgb(3 20 86 / 0.6);
+}
+.plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  border-radius: 4.5% / 7.2%;
+}
+.caption {
+  display: block;
+  padding-top: 0.6rem;
+  font-size: clamp(0.875rem, 1.15vw, 1.0625rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.card:hover .caption {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.anchor {
+  position: absolute;
+  top: auto;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    --cw: calc((100vw - 2 * var(--pad) - var(--gap)) / 2);
+  }
+  .grid {
+    grid-template-columns: repeat(2, var(--cw));
+  }
+  .workHead {
+    width: 100%;
+  }
+  .workHead p {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Live: one pinned screen driven by scroll ---------- */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .track:not(.still) {
+    height: 520vh;
+  }
+  .track:not(.still) .stage {
+    --name: 0;
+    --copy: 1;
+    --grid: 0;
+    /* The grid must fit the screen, so card width also follows height. */
+    --cw: min(
+      calc((100vw - 2 * var(--pad) - 2 * var(--gap)) / 3),
+      calc((100svh - 19rem) / 2 * 1.6)
+    );
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+  }
+  .track:not(.still) .name {
+    position: absolute;
+    left: 0;
+    bottom: calc(3.25rem - 0.06em);
+    padding-top: 0;
+  }
+  .track:not(.still) .line1 {
+    transform: translateX(calc(var(--name) * -110vw));
+  }
+  .track:not(.still) .line2 {
+    transform: translateX(calc(var(--name) * 120vw));
+  }
+  .track:not(.still) .gl {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .track:not(.still) .intro {
+    position: absolute;
+    right: var(--pad);
+    bottom: 3.5rem;
+    width: min(31rem, 40vw);
+    padding: 0;
+    opacity: var(--copy);
+  }
+  .track:not(.still) .work {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 4.5rem 1rem;
+    pointer-events: none;
+  }
+  .track:not(.still) .workHead,
+  .track:not(.still) .caption {
+    opacity: var(--grid);
+  }
+  .track:not(.still) .slot::before {
+    display: none; /* the 3D scene casts its own */
+  }
+  .track:not(.still) .plate {
+    visibility: hidden;
+  }
+  .stage[data-phase="grid"] .card {
+    pointer-events: auto;
+  }
+  .stage:not([data-phase="hero"]) .intro {
+    pointer-events: none;
+  }
+  .stage:not([data-phase]) .intro {
+    pointer-events: auto;
+  }
+  .track:not(.still) .anchor {
+    top: calc((520vh - 100vh) * 0.97);
+    scroll-margin-top: 0;
+  }
+
+  @media (max-width: 760px) {
+    .track:not(.still) .stage {
+      --cw: min(
+        calc((100vw - 2 * var(--pad) - var(--gap)) / 2),
+        calc((100svh - 22rem) / 3 * 1.6)
+      );
+    }
+    .track:not(.still) .name {
+      bottom: 14.75rem;
+      font-size: clamp(3.5rem, 19.5vw, 9rem);
+    }
+    .track:not(.still) .intro {
+      left: var(--pad);
+      width: auto;
+      bottom: 1.75rem;
+    }
+    .track:not(.still) .grid {
+      gap: 0.75rem var(--gap);
+    }
+    .track:not(.still) .workHead {
+      width: calc(2 * var(--cw) + var(--gap));
+    }
+  }
+}
+
+/* ---------- Project sheet ---------- */
+.dialog {
+  width: min(68rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: var(--color-ink);
+}
+.dialog::backdrop {
+  background: rgb(4 20 84 / 0.78);
+}
+.dialog[open] {
+  animation: raise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes raise {
+  from {
+    transform: perspective(1200px) rotateX(-14deg) translateY(2rem);
+    opacity: 0;
+  }
+}
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.sheetPlate {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  border-radius: 4.5% / 7.2%;
+  box-shadow: 0 0 0 1px var(--color-ice);
+}
+.sheetBody h3 {
+  padding-right: 3rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.sheetLine {
+  margin-top: 0.4rem;
+  font-size: 1.125rem;
+  color: var(--color-mute);
+}
+.side .facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.75rem;
+}
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--color-mute);
+}
+.facts dd {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.points {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  text-wrap: pretty;
+}
+.points li::marker {
+  color: var(--color-sign);
+}
+.tech {
+  margin-top: 1.5rem;
+}
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.6rem;
+  background: var(--color-ice);
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+.close svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+@media (max-width: 760px) {
+  .sheet {
+    grid-template-columns: 1fr;
+  }
+  .sheetBody h3 {
+    padding-right: 0;
+  }
+  .close {
+    top: 1.75rem;
+    right: 1.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+}

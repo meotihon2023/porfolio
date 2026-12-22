@@ -1,41 +1,40 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Overpass } from "next/font/google";
 import "./globals.css";
+import { person, site } from "./data/portfolio";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Drawn from highway-sign lettering, and it covers Vietnamese.
+const overpass = Overpass({
+  variable: "--font-overpass",
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Phan Công Minh - Frontend Developer Portfolio",
-  description: "Professional portfolio of Phan Công Minh, Frontend Developer & Sub-Leader at Monstarlab. Specialized in React, Next.js, Vue.js, and modern web technologies.",
-  keywords: ["Frontend Developer", "React", "Next.js", "Vue.js", "TypeScript", "Web Development"],
-  authors: [{ name: "Phan Công Minh" }],
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  authors: [{ name: person.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Phan Công Minh - Frontend Developer",
-    description: "Professional Frontend Developer with expertise in React, Next.js, Vue.js, and modern web technologies",
-    type: "website",
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: person.name,
+    locale: "en_US",
+    type: "profile",
   },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#0044c9" };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="en" className={overpass.variable} data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }

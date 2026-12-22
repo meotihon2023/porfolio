@@ -1,22 +1,16 @@
-# Phan Công Minh - Frontend Developer Portfolio
+# Phan Công Minh - Front-end Developer Portfolio
 
-A modern, responsive portfolio website built with Next.js 16, TypeScript, and TailwindCSS.
+Portfolio built with Next.js 16, three.js, TypeScript and TailwindCSS 4. Live at https://porfolio1998.vercel.app
 
-## 🚀 Features
+## How it works
 
-- **Modern Design**: Clean and professional UI with smooth animations
-- **Responsive**: Fully responsive design that works on all devices
-- **Dark Mode**: Automatic dark mode support based on system preferences
-- **Performance**: Built with Next.js 16 for optimal performance
-- **SEO Optimized**: Proper meta tags and semantic HTML
-- **Type Safe**: Written in TypeScript for better code quality
+- **Opening stage** (`app/components/stage`, `app/lib/ribbon.ts`): a three.js ribbon of project plates driven by scroll. The plates peel off and land on a real DOM grid, so the projects stay clickable, focusable and readable by search engines.
+- **Plates** (`app/lib/art.ts`): drawn in code on 2D canvases. There are no image files to manage.
+- **Approval gate** (`app/components/Gate.tsx`): the visitor approves each AI draft before it moves on.
+- **Colour** (`app/globals.css`): an OKLCH palette around one blue, with the reasoning noted beside the tokens. `app/lib/art.ts` mirrors it.
+- **Fallback**: with reduced motion, a short screen, no WebGL or no JavaScript, the page becomes a normal static layout.
 
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 15 (with App Router) - *optimized for Docker hot reload*
-- **Language**: TypeScript
-- **Styling**: TailwindCSS 4
-- **Deployment**: Ready for Docker, Vercel, Netlify, or any hosting platform
+three.js loads after the text has painted, and rendering stops whenever nothing is moving.
 
 ## 📦 Installation
 
@@ -72,37 +66,24 @@ npm start
 ## 📁 Project Structure
 
 ```
-portfolio/
-├── app/
-│   ├── components/          # React components
-│   │   ├── Navigation.tsx   # Navigation bar
-│   │   ├── Hero.tsx        # Hero section
-│   │   ├── Experience.tsx  # Work experience
-│   │   ├── Projects.tsx    # Projects showcase
-│   │   ├── Skills.tsx      # Technical skills
-│   │   ├── Education.tsx   # Education & certifications
-│   │   └── Footer.tsx      # Footer
-│   ├── data/
-│   │   └── portfolio.ts    # Portfolio data
-│   ├── layout.tsx          # Root layout
-│   ├── page.tsx            # Home page
-│   └── globals.css         # Global styles
-├── public/                 # Static assets
-└── package.json
+app/
+├── components/
+│   ├── stage/          # Scroll stage, project dialogs
+│   ├── Gate.tsx        # Approval gate
+│   ├── Header.tsx
+│   └── Sections.tsx    # AI workflow, Experience, Skills, Contact
+├── data/portfolio.ts   # All content
+├── lib/                # three.js ribbon, plate artwork
+├── icon.svg
+└── opengraph-image.tsx # Social share image
+public/                 # CV (PDF)
 ```
 
 ## 🎨 Customization
 
-To customize the portfolio with your own information, edit the `app/data/portfolio.ts` file. This file contains all your personal information, work experience, projects, skills, and more.
+Edit `app/data/portfolio.ts` to change any text. The grid is designed for six projects; a new project also needs a drawing in `app/lib/art.ts`. To replace the CV, put the PDF in `public/` and update `person.cv`.
 
-## 📝 Sections
-
-- **Hero**: Introduction with name, role, and objective
-- **Experience**: Work history and responsibilities
-- **Projects**: Showcase of projects with technologies used
-- **Skills**: Technical skills categorized by type
-- **Education**: Academic background and certifications
-- **Footer**: Contact information and quick links
+The ribbon idea was informed by the free "Vante" design on [MotionSites](https://motionsites.ai); the shader, artwork and layout here are original.
 
 ## 🚀 Deployment
 
@@ -145,7 +126,7 @@ Feel free to use this template for your own portfolio!
 - **Name**: Phan Công Minh
 - **Email**: congminhphan98@gmail.com
 - **Phone**: 0968932953
-- **Role**: Frontend Developer & Sub-Leader @ Monstarlab
+- **Role**: Front-end Developer @ AZoom
 
 ---
 

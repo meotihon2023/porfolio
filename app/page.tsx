@@ -1,35 +1,35 @@
-import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Education from './components/Education';
-import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
+import Header from "./components/Header";
+import { AiWorkflow, Contact, Experience, Skills } from "./components/Sections";
+import Stage from "./components/stage/Stage";
+import { person, site } from "./data/portfolio";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  jobTitle: "Front-end developer",
+  url: site.url,
+  email: `mailto:${person.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Da Nang", addressCountry: "VN" },
+  worksFor: { "@type": "Organization", name: "AZoom" },
+  knowsAbout: ["Vue.js", "Nuxt", "React", "Next.js", "TypeScript", "Claude Code", "Model Context Protocol"],
+};
 
 export default function Home() {
   return (
     <>
-      <Navigation />
+      <a href="#ai" className="sr-only z-[60] rounded bg-white px-4 py-3 font-bold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        Skip the animated intro
+      </a>
+      <Header />
       <main>
-        <div id="home">
-          <Hero />
-        </div>
-        <div id="experience">
-          <Experience />
-        </div>
-        <div id="projects">
-          <Projects />
-        </div>
-        <div id="skills">
-          <Skills />
-        </div>
-        <div id="education">
-          <Education />
-        </div>
+        <Stage />
+        <AiWorkflow />
+        <Experience />
+        <Skills />
       </main>
-      <Footer />
-      <ScrollToTop />
+      <Contact />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }
